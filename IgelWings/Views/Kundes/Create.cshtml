@@ -1,0 +1,53 @@
+﻿@model IgelWings.Models.Kunde
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Kunde</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Straße" class="control-label"></label>
+                <input asp-for="Straße" class="form-control" />
+                <span asp-validation-for="Straße" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PLZ" class="control-label"></label>
+                <input asp-for="PLZ" class="form-control" />
+                <span asp-validation-for="PLZ" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Ort" class="control-label"></label>
+                <input asp-for="Ort" class="form-control" />
+                <span asp-validation-for="Ort" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Telefonnummer" class="control-label"></label>
+                <input asp-for="Telefonnummer" class="form-control" />
+                <span asp-validation-for="Telefonnummer" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

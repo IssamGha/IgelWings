@@ -1,0 +1,59 @@
+﻿@model IEnumerable<IgelWings.Models.Fracht>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Gewicht)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Wert)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Beschreibung)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Zielort)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Kunde)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Gewicht)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Wert)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Beschreibung)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Zielort)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Kunde.KundeID)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.FrachtID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.FrachtID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.FrachtID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

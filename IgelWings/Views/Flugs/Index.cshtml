@@ -1,0 +1,71 @@
+﻿@model IEnumerable<IgelWings.Models.Flug>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.AbflugDatum)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AbflugOrt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ZielOrt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FlugDauer)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Flugzeug)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Kapitaen)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CoPilot)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.AbflugDatum)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AbflugOrt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ZielOrt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FlugDauer)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Flugzeug.FlugzeugID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Kapitaen.PilotID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CoPilot.PilotID)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.FlugID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.FlugID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.FlugID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

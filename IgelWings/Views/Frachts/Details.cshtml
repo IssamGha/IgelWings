@@ -1,0 +1,48 @@
+﻿@model IgelWings.Models.Fracht
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Fracht</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Gewicht)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Gewicht)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Wert)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Wert)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Beschreibung)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Beschreibung)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Zielort)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Zielort)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Kunde)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Kunde.KundeID)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.FrachtID">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

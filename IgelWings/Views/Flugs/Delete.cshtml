@@ -1,0 +1,63 @@
+﻿@model IgelWings.Models.Flug
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Flug</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.AbflugDatum)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.AbflugDatum)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.AbflugOrt)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.AbflugOrt)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ZielOrt)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ZielOrt)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FlugDauer)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FlugDauer)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Flugzeug)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Flugzeug.FlugzeugID)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Kapitaen)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Kapitaen.PilotID)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CoPilot)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CoPilot.PilotID)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="FlugID" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div>

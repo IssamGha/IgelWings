@@ -32,6 +32,6 @@
         public Pilot? CoPilot { get; set; }
 
         // m:n
-        public virtual ICollection<FrachtFlug>? FrachtFluege { get; set; }
+        public virtual ICollection<FrachtFlug> FrachtFluege { get; set; } = new List<FrachtFlug>();
     }
 }

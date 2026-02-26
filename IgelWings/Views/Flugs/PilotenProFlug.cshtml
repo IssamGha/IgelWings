@@ -1,0 +1,27 @@
+﻿@model IEnumerable<IgelWings.Models.FlugPilotViewModel>
+
+<h2>Namen der beiden Piloten je Flug</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>FlugID</th>
+            <th>Abflug</th>
+            <th>Ziel</th>
+            <th>Kapitän</th>
+            <th>CoPilot</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FlugID</td>
+                <td>@item.AbflugOrt</td>
+                <td>@item.ZielOrt</td>
+                <td>@item.KapitaenName</td>
+                <td>@item.CoPilotName</td>
+            </tr>
+        }
+    </tbody>
+</table>

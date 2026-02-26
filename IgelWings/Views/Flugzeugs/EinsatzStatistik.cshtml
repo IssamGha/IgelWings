@@ -1,0 +1,23 @@
+﻿@model IEnumerable<FlugzeugEinsatzViewModel>
+
+<h2>Wie oft wurde ein Flugzeug eingesetzt</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Modell</th>
+            
+            <th>Anzahl Flüge</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Modell</td>
+                
+                <td>@item.AnzahlFluege</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -148,6 +148,22 @@ namespace IgelWings.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        //Für wieviele Flüge ein Flugzeug eingesetzt wurde
+        public async Task<IActionResult> EinsatzStatistik()
+        {
+            var daten = await _context.Flugzeuge
+                .Select(fz => new FlugzeugEinsatzViewModel
+                {
+                    Modell = fz.Modell,
+                    AnzahlFluege = _context.Fluege
+                        .Where(f => f.FlugzeugID == fz.FlugzeugID)
+                        .Count()
+                })
+                .ToListAsync();
+
+            return View(daten);
+        }
+
         private bool FlugzeugExists(int id)
         {
             return _context.Flugzeuge.Any(e => e.FlugzeugID == id);

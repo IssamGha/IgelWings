@@ -166,6 +166,57 @@ namespace IgelWings.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+        //Neue Aktion Welche Flugzeuge von welchen Piloten bereits benutzt worden sind
+        public async Task<IActionResult> FlugzeugeProPilot()
+        {
+            var daten = await _context.Fluege
+                .Include(f => f.Flugzeug)
+                .Include(f => f.Kapitaen)
+                .Include(f => f.CoPilot)
+                .ToListAsync();
+
+            var liste = daten.SelectMany(f => new[]
+            {
+        new
+        {
+            Pilot = f.Kapitaen.Vorname + " " + f.Kapitaen.Nachname,
+            Rolle = "Kapitän",
+            Flugzeug = f.Flugzeug.Modell,
+            //Flugnummer = f.Flugnummer,
+            Datum = f.AbflugDatum
+        },
+        new
+        {
+            Pilot = f.CoPilot.Vorname + " " + f.CoPilot.Nachname,
+            Rolle = "CoPilot",
+            Flugzeug = f.Flugzeug.Modell,
+           // Flugnummer = f.Flugnummer,
+            Datum = f.AbflugDatum
+        }
+    });
+
+            return View(liste);
+        }
+
+        //Namen und Vornamen der beiden Piloten zeigen
+        public async Task<IActionResult> PilotenProFlug()
+        {
+            var daten = await _context.Fluege
+                .Include(f => f.Kapitaen)
+                .Include(f => f.CoPilot)
+                .Select(f => new FlugPilotViewModel
+                {
+                    FlugID = f.FlugID,
+                    AbflugOrt = f.AbflugOrt,
+                    ZielOrt = f.ZielOrt,
+                    KapitaenName = f.Kapitaen.Vorname + " " + f.Kapitaen.Nachname,
+                    CoPilotName = f.CoPilot.Vorname + " " + f.CoPilot.Nachname
+                })
+                .ToListAsync();
+
+            return View(daten);
+        }
+
 
         private bool FlugExists(int id)
         {

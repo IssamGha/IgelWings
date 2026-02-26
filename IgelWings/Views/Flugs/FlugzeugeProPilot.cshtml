@@ -1,0 +1,27 @@
+﻿@model IEnumerable<dynamic>
+
+<h2>Welche Flugzeuge wurden von welchen Piloten benutzt</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Pilot</th>
+            <th>Rolle</th>
+            <th>Flugzeug</th>
+            <!--  <th>Flugnummer</th>-->
+            <th>Datum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Pilot</td>
+                <td>@item.Rolle</td>
+                <td>@item.Flugzeug</td>
+                
+                <td>@item.Datum.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>

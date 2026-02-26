@@ -83,7 +83,6 @@ namespace IgelWings.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Modell")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("FlugzeugID");

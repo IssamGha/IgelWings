@@ -49,9 +49,9 @@ namespace IgelWings.Controllers
         // GET: Flugs/Create
         public IActionResult Create()
         {
-            ViewData["CoPilotID"] = new SelectList(_context.Piloten, "PilotID", "PilotID");
-            ViewData["FlugzeugID"] = new SelectList(_context.Flugzeuge, "FlugzeugID", "FlugzeugID");
-            ViewData["KapitaenID"] = new SelectList(_context.Piloten, "PilotID", "PilotID");
+            ViewData["CoPilotID"] = new SelectList(_context.Piloten, "PilotID", "Nachname");
+            ViewData["FlugzeugID"] = new SelectList(_context.Flugzeuge, "FlugzeugID", "Modell");
+            ViewData["KapitaenID"] = new SelectList(_context.Piloten, "PilotID", "Nachname");
             return View();
         }
 

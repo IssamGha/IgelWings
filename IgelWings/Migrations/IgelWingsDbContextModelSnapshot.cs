@@ -99,7 +99,6 @@ namespace IgelWings.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FrachtID"));
 
                     b.Property<string>("Beschreibung")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Gewicht")
@@ -112,7 +111,6 @@ namespace IgelWings.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Zielort")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("FrachtID");

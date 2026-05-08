@@ -1,44 +1,44 @@
-# ✈️ Fly like an Igels – ASP.NET MVC Projekt
+#  Fly like an Igels – ASP.NET MVC Projekt
 
-## 🧠 Projektbeschreibung
+##  Projektbeschreibung
 Die Igels-Wings GmbH möchte ihre Prozesse digitalisieren und eine moderne Weblösung einführen.
 
 „Fly like an Igels“ ist eine ASP.NET Core MVC Anwendung mit Datenbankanbindung zur Verwaltung von Flügen, Piloten, Flugzeugen und Fracht.
 
-## ⚙️ Funktionen
+##  Funktionen
 
-### ✈️ Flugverwaltung
+###  Flugverwaltung
 - Flüge erstellen und verwalten
 - Flugzeuge zuweisen
 - Flugdetails anzeigen
 
-### 🧑‍✈️ Piloten
+###  Piloten
 - Verwaltung von Piloten
 - 2 Piloten pro Flug
 - Zuordnung zu Flugzeugen
 
-### 📦 Fracht
+###  Fracht
 - Kundenfracht verwalten
 - Verteilung auf mehrere Flüge möglich
 
-### 🛩️ Flugzeuge
+###  Flugzeuge
 - Flugzeugverwaltung
 - Einsatzübersicht pro Flugzeug
 
-## 🛠️ Technologien
+##  Technologien
 - ASP.NET Core MVC
 - Entity Framework Core
 - C#
 - SQL Server
 - Bootstrap / HTML / CSS
 
-## 🧱 Architektur
+##  Architektur
 - Models (Flug, Pilot, Flugzeug, Fracht, Kunde)
 - Controllers (Logik)
 - Views (UI)
 - Database (Code First / EF Core)
 
-## 🚀 Start
+##  Start
 1. Repository klonen
 2. Projekt öffnen (Visual Studio)
 3. Migration ausführen:
@@ -46,12 +46,12 @@ Die Igels-Wings GmbH möchte ihre Prozesse digitalisieren und eine moderne Webl�
 4. Starten:
    dotnet run
 
-## 📊 Anforderungen
+##  Anforderungen
 - ER-Diagramm + Klassendiagramm
 - CRUD-Funktionalität
 - SQL Datenbank
 - Testprotokolle
 - Präsentation (15 Min + Fachgespräch)
 
-## 👨‍💻 Autor
+##  Autor
 Issam Ghaouari
